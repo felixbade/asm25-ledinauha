@@ -11,7 +11,7 @@ float particleX[NUM_PARTICLES];  // X position (-1 to +1)
 float particleZ[NUM_PARTICLES];  // Z position (0 to +10)
 uint32_t particleColors[NUM_PARTICLES];
 
-float flySpeed = 0.5;  // Speed per second
+float flySpeed = 0.1;  // Speed per second
 float centerX = NUM_LEDS / 2.0;  // Center of the strip
 float stripWidth = 2.0;  // Strip goes from -1 to +1
 
@@ -40,10 +40,10 @@ void spawnParticle(uint16_t index) {
   float u1 = random(0, 1e6) * 1e-6;
   float u2 = random(0, 1e6) * 1e-6;
   float z = sqrt(-2.0 * log(u1)) * cos(2.0 * PI * u2) * 0.3;  // Normal distribution
-  particleX[index] = constrain(z, -1.0, 1.0);
+  particleX[index] = z;//constrain(z, -1.0, 1.0);
 
   // Spawn at random Z position (0 to 10)
-  particleZ[index] = random(0, 1e6) * 1e-6 * 10.0;
+  particleZ[index] = random(0, 1e6) * 1e-6 * 1.0;
 
   // Random color (white to blue-white)
   float hue = (6.283 / 360) * ((random(0, 1e6) * 1e-6 - 0.5) * 60 + 200);  // Blue to cyan range
@@ -57,7 +57,8 @@ void spawnParticle(uint16_t index) {
 float mapToPixel(float x, float z) {
   // Map X from -1..+1 to pixel position with perspective effect
   // As Z decreases (gets closer), the star should appear to move faster
-  float perspective = 1.0 / (z + 0.1);  // Perspective scaling
+  float MIN_DISTANCE = 0.0;
+  float perspective = 1.0 / (z + MIN_DISTANCE);  // Perspective scaling
   float pixelX = centerX + (x * centerX * perspective);
 
   return pixelX;
