@@ -19,12 +19,12 @@ void loop() {
   float speed = 0.5; // Rainbow speed
 
   for (uint16_t i = 0; i < NUM_LEDS; i++) {
-    float hue = (i / float(NUM_LEDS) + time * speed) * 6.283; // 2*PI
-    float brightness = 2;
+    float hue = (i / float(NUM_LEDS) * 20.0 + time * speed) * 6.283; // 2*PI
+    float brightness = 1;
 
-    uint8_t r = brightness * (cos(hue) * 0.5 + 0.5);
-    uint8_t g = brightness * (cos(hue - 6.283/3) * 0.5 + 0.5);
-    uint8_t b = brightness * (cos(hue + 6.283/3) * 0.5 + 0.5);
+    float r = brightness * (cos(hue) * 0.5 + 0.5) * 1.5;
+    float g = brightness * (cos(hue + 6.283/3) * 0.5 + 0.5) * 0.5;
+    float b = brightness * (cos(hue - 6.283/3) * 0.5 + 0.5) * 0.2;
 
     graphics[i][0] = r;
     graphics[i][1] = g;

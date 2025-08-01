@@ -4,9 +4,9 @@
 #include "../utils/graphics.h"
 
 const uint16_t NUM_LEDS = 288 * 3;
-const uint8_t BRIGHTNESS = 1; // Brightness can go up to 31.
+const uint8_t BRIGHTNESS = 10; // Brightness can go up to 31.
 
-const uint16_t NUM_PARTICLES = 150;
+const uint16_t NUM_PARTICLES = 40;
 float particles[NUM_PARTICLES];
 float particleVs[NUM_PARTICLES];
 uint32_t particleColors[NUM_PARTICLES];
@@ -32,7 +32,7 @@ void setup() {
     particles[i] = NUM_LEDS / 2;// - particleVs[i] * 30;
     // particleColors[i] = random(0, 0xffffff);
     float hue = (6.283 / 360) * ((random(0, 1e6) * 1e-6 - 0.5) * 180 + 60);
-    float brightness = 32;
+    float brightness = 128;
     uint8_t r = brightness * (cos(hue) * 0.5 + 0.5);
     uint8_t g = brightness * (cos(hue - 6.283/3) * 0.5 + 0.5);
     uint8_t b = brightness * (cos(hue + 6.283/3) * 0.5 + 0.5);
@@ -69,7 +69,7 @@ void loop() {
     particles[i] += particleVs[i] * deltaT;
     if (particles[i] < 0) {
       particles[i] = -particles[i];
-      particleVs[i] = -particleVs[i] * 1.2 * exp((random(0, 1e6) * 1e-6 - 0.5) * 2);
+      particleVs[i] = -particleVs[i] * 1 * exp((random(0, 1e6) * 1e-6) * 2);
     }
     drawParticle(particles[i], prevPos, 10*red(particleColors[i]), 4*green(particleColors[i]), 1.5*blue(particleColors[i]));
   }
