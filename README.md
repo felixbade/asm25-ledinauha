@@ -37,3 +37,4 @@
 
 - `pio run -e particle` - Particle animation demo
 - `pio run -e rainbow` - Rainbow effect demo
+- `pio run -e starfield` - Starfield fly-through demo

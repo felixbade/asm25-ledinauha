@@ -9,6 +9,8 @@
     #include "demos/particle_demo.cpp"
   #elif DEMO == rainbow
     #include "demos/rainbow_demo.cpp"
+  #elif DEMO == starfield
+    #include "demos/starfield_demo.cpp"
   #else
     #error "Unknown demo specified"
   #endif
