@@ -32,3 +32,8 @@
    ```bash
    pio device monitor
    ```
+
+## Demos
+
+- `pio run -e particle` - Particle animation demo
+- `pio run -e rainbow` - Rainbow effect demo
